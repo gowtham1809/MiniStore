@@ -1,50 +1,57 @@
-# Welcome to your Expo app 👋
+# MiniStore — Expo + React Native demo store
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+MiniStore is a compact example React Native app built with Expo and Expo Router that demonstrates common mobile app patterns: tab navigation, modal details, persistent favorites.
 
-## Get started
+It uses TypeScript, React Hooks and Context, and pulls product data from FakeStoreAPI (https://fakestoreapi.com).
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Key features
 
-2. Start the app
+- Browse a product list fetched from FakeStoreAPI
+- Product details open in a modal overlay
+- Add / remove favorites (persisted using AsyncStorage)
+- Built with Expo Router (file-based routing), TypeScript, and React Context
 
-   ```bash
-   npx expo start
-   ```
+## Quick start
 
-In the output, you'll find options to open the app in a
+Requirements: Node.js, npm, and the Expo CLI stack (native emulators are optional).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Install dependencies and start the dev server:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+npm install
+npx expo start --web
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Open the URL or scan the QR code from the Expo CLI to run on a device/simulator.
 
-## Learn more
+Tip: `npx expo start` launches the same server with more run targets (iOS/Android/dev clients).
 
-To learn more about developing your project with Expo, look at the following resources:
+## How it works (short)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Routing: Files in `app/` correspond to routes — tabs are defined in `app/(tabs)/_layout.tsx`.
+- Home & list: `app/(tabs)/index.tsx` fetches products and renders `ProductCard` components.
+- Details: product details are shown in modal screens registered in `app/_layout.tsx`.
+- Favorites: Saved to AsyncStorage and exposed via `context/FavoritesContext.tsx` — every screen gets the provider from the root layout.
+- Theme: `context/ThemeContext.tsx` stores user preference and the Profile screen toggles it.
 
-## Join the community
+## Development notes
 
-Join our community of developers creating universal apps.
+- The app fetches real sample data from https://fakestoreapi.com (no local mock required).
+- To inspect the code, start at the `app/` directory and follow file-based routes.
+- Useful code paths:
+  - `app/(tabs)/index.tsx` — Home / browse
+  - `app/details.tsx` — details modal
+  - `context/FavoritesContext.tsx` — favorites storage & API
+  - `context/ThemeContext.tsx` — theme state & persistence
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Contributing
+
+This repo is designed as a small learning example. Contributions and improvements are welcome — please open issues or PRs for:
+
+- bug fixes or accessibility improvements
+- UX polish or styling changes
+- tests or CI workflow additions
+
+
